@@ -9,146 +9,114 @@ import { setCredentials } from "../../redux/features/authSlice";
 function Register() {
   const [register, { isLoading }] = useRegisterMutation();
 
-  const [username, setUsername] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  const [username, setUsername]       = useState("");
+  const [email, setEmail]             = useState("");
+  const [password, setPassword]       = useState("");
+  const [confirmPassword, setConfirm] = useState("");
 
   const { userInfo } = useSelector((state) => state.auth);
+  const { search }   = useLocation();
+  const redirect     = new URLSearchParams(search).get("redirect") || "/";
+  const navigate     = useNavigate();
+  const dispatch     = useDispatch();
 
-  const { search } = useLocation();
-  const sp = new URLSearchParams(search);
-  const redirect = sp.get("redirect") || "/";
-
-  const navigate = useNavigate();
-  const dispatch = useDispatch();
-
-  useEffect(() => {
-    if (userInfo) {
-      navigate(redirect);
-    }
-  }, [userInfo, navigate, redirect]);
+  useEffect(() => { if (userInfo) navigate(redirect); }, [userInfo, navigate, redirect]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    if (password !== confirmPassword) {
-      toast.error("Passwords do not match");
-    } else {
-      try {
-        const res = await register({ username, email, password }).unwrap();
-        dispatch(setCredentials({ ...res }));
-        navigate(redirect);
-        toast.success("User Registered Successfully");
-      } catch (error) {
-        toast.error(error?.data?.message || error.message);
-      }
+    if (password !== confirmPassword) return toast.error("Passwords do not match");
+    try {
+      const res = await register({ username, email, password }).unwrap();
+      dispatch(setCredentials({ ...res }));
+      navigate(redirect);
+      toast.success("Registered successfully!");
+    } catch (err) {
+      toast.error(err?.data?.message || err.message);
     }
   };
+
   return (
-    <section className="flex justify-center">
-      <div className="w-full px-8 sm:w-1/2 sm:px-4">
-        <h1 className="text-2xl font-bold tracking-wider my-2">REGISTER</h1>
+    /* full-screen dark backdrop */
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
 
-        <form className="container" onSubmit={handleSubmit}>
-          <div className="my-[1rem]">
-            <label
-              htmlFor="username"
-              className="block text-sm font-medium text-white"
-            >
-              Username
-            </label>
+      {/* floating card */}
+      <div className="relative bg-gray-900 border border-white/10 rounded-2xl shadow-2xl w-[90vw] max-w-sm p-7">
 
+        {/* close → back to home */}
+        <button
+          onClick={() => navigate("/")}
+          className="absolute top-3 right-4 text-gray-400 hover:text-white text-xl leading-none"
+        >
+          ✕
+        </button>
+
+        <h1 className="text-xl font-bold text-white tracking-wide mb-5">Create Account</h1>
+
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+          <div>
+            <label className="block text-xs font-medium text-gray-400 mb-1">Username</label>
             <input
-              type="username"
-              id="username"
-              className="mt-1 p-2 border rounded w-full"
+              type="text"
+              className="w-full bg-gray-800 border border-white/10 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-500"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
+              required
             />
           </div>
 
-          <div className="my-[1rem]">
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium text-white"
-            >
-              Email Address
-            </label>
-
+          <div>
+            <label className="block text-xs font-medium text-gray-400 mb-1">Email</label>
             <input
               type="email"
-              id="email"
-              className="mt-1 p-2 border rounded w-full"
+              className="w-full bg-gray-800 border border-white/10 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-500"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              required
             />
           </div>
 
-          <div className="my-[1rem]">
-            <label
-              htmlFor="password"
-              className="block text-sm font-medium text-white"
-            >
-              Password
-            </label>
-
+          <div>
+            <label className="block text-xs font-medium text-gray-400 mb-1">Password</label>
             <input
               type="password"
-              id="password"
-              className="mt-1 p-2 border rounded w-full"
+              className="w-full bg-gray-800 border border-white/10 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-500"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              required
             />
           </div>
 
-          <div className="my-[1rem]">
-            <label
-              htmlFor="confirmPassword"
-              className="block text-sm font-medium text-white"
-            >
-              Confirm Password
-            </label>
-
+          <div>
+            <label className="block text-xs font-medium text-gray-400 mb-1">Confirm Password</label>
             <input
-              type="confirmPassword"
-              id="confirmPassword"
-              className="mt-1 p-2 border rounded w-full"
+              type="password"
+              className="w-full bg-gray-800 border border-white/10 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-500"
               value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
+              onChange={(e) => setConfirm(e.target.value)}
+              required
             />
           </div>
 
           <button
-            disabled={isLoading}
             type="submit"
-            className="bg-pink-500 text-white px-4 py-2 rounded cursor-pointer my-[1rem]"
+            disabled={isLoading}
+            className="mt-1 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-lg text-sm transition-colors duration-200"
           >
-            {isLoading ? "Registering..." : "Register"}
+            {isLoading ? <Loader /> : "Register"}
           </button>
-
-          {isLoading && <Loader />}
         </form>
 
-        <div className="mt-4">
-          <p className="text-white">
-            Already have an account ?{" "}
-            <Link
-              to={redirect ? `/login?redirect=${redirect}` : "/login"}
-              className="text-pink-500 hover:underline"
-            >
-              Login
-            </Link>
-          </p>
-        </div>
+        <p className="mt-4 text-center text-xs text-gray-400">
+          Already have an account?{" "}
+          <Link
+            to={redirect ? `/login?redirect=${redirect}` : "/login"}
+            className="text-indigo-400 hover:underline"
+          >
+            Login
+          </Link>
+        </p>
       </div>
-
-      <img
-        src="https://images.unsplash.com/photo-1576502200916-3808e07386a5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2065&q=80"
-        alt=""
-        className="sm:w-1/2 hidden lg:block rounded-lg"
-      />
-    </section>
+    </div>
   );
 }
 

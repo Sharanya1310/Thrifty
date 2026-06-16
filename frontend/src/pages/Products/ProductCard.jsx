@@ -42,9 +42,9 @@ const ProductCard = ({ p }) => {
         </h5>
 
         <p className="font-semibold text-pink-100 text-lg">
-          {p.price.toLocaleString("en-US", {
+          {(p.price * 10).toLocaleString("en-IN", {
             style: "currency",
-            currency: "USD",
+            currency: "INR",
           })}
         </p>
 

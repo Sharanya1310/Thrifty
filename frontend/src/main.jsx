@@ -43,23 +43,20 @@ import ContactUs from "./pages/Support/ContactUs.jsx";
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route path="/" element={<App />}>
+      {/* Public routes — home, auth, support only */}
       <Route index={true} path="/" element={<Home />} />
-      <Route path="/cart" element={<Cart />} />
-      <Route path="/shop" element={<Shop />} />
-      <Route path="/favourites" element={<Favourites />} />
-      <Route path="/product/:id" element={<ProductDetails />} />
-
-      {/* Customer Support Routes */}
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
       <Route path="/help" element={<FAQ />} />
       <Route path="/returns" element={<ReturnsAndExchanges />} />
       <Route path="/contact" element={<ContactUs />} />
 
-      {/* Authentication Routes */}
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
-
-      {/* Registered User Routes */}
+      {/* Protected routes — must be logged in */}
       <Route path="" element={<PrivateRoute />}>
+        <Route path="/shop" element={<Shop />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/favourites" element={<Favourites />} />
+        <Route path="/product/:id" element={<ProductDetails />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/shipping" element={<Shipping />} />
         <Route path="/place-order" element={<PlaceOrder />} />

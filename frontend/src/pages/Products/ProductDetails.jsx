@@ -70,7 +70,7 @@ const ProductDetails = () => {
               {product.description}
             </p>
             <p className="text-2xl font-extrabold text-yellow-200">
-              $ {product.price}
+              ₹{product.price * 10}
             </p>
 
             {/* Product Information and Actions */}

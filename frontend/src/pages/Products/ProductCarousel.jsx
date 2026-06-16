@@ -60,7 +60,7 @@ const ProductCarousel = () => {
 
                 <div className="mt-2 flex flex-col gap-2">
                   <h2 className="text-sm font-semibold">{name}</h2>
-                  <p className="text-md font-bold">${price}</p>
+                  <p className="text-md font-bold">₹{price * 10}</p>
                   <p className="text-sm truncate">{description}</p>
 
                   <div className="flex justify-between text-xs">

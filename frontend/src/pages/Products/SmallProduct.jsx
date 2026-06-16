@@ -27,7 +27,7 @@ const SmallProduct = ({ product }) => {
           <h2 className="text-base font-semibold text-white flex justify-between items-center">
             <span className="truncate text-xs md:text-md">{product.name}</span>
             <span className="bg-pink-600 text-white text-xs md:text-sm font-medium px-2 py-0.5 rounded-full">
-              ${product.price}
+              ₹{product.price * 10}
             </span>
           </h2>
         </Link>

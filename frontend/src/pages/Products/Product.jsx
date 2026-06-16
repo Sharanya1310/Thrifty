@@ -47,7 +47,7 @@ const Product = memo(({ product }) => {
         {/* Card Footer */}
         <div className="flex items-center justify-between px-3 pb-6 text-pink-300">
           <div className="flex flex-col">
-            <span className="text-xl font-bold">${product.price}</span>
+            <span className="text-xl font-bold">₹{product.price * 10}</span>
             <span className="text-xs text-gray-400">Free Shipping</span>
           </div>
 

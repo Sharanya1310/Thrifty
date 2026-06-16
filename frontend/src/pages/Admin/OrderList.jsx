@@ -102,7 +102,7 @@ const OrderList = () => {
                     {order.createdAt ? order.createdAt.substring(0, 10) : "N/A"}
                   </td>
                   <td className="px-4 py-6 whitespace-nowrap text-sm text-gray-300">
-                    $ {order.totalPrice}
+                    ₹{order.totalPrice}
                   </td>
                   <td className="px-4 py-6 whitespace-nowrap">
                     {order.isPaid ? (

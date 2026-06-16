@@ -87,9 +87,9 @@ function PlaceOrder() {
                       </Link>
                     </td>
                     <td className="p-4">{item.qty}</td>
-                    <td className="p-4">$ {item.price.toFixed(2)}</td>
+                    <td className="p-4">₹{item.price.toFixed(2)}</td>
                     <td className="p-4">
-                      $ {(item.qty * item.price).toFixed(2)}
+                      ₹{(item.qty * item.price).toFixed(2)}
                     </td>
                   </tr>
                 ))}
@@ -106,19 +106,19 @@ function PlaceOrder() {
             <ul className="text-lg space-y-2 text-gray-300">
               <li className="flex justify-between">
                 <span className="font-semibold">Items:</span>
-                <span>$ {cart.itemsPrice}</span>
+                <span>₹{cart.itemsPrice}</span>
               </li>
               <li className="flex justify-between">
                 <span className="font-semibold">Shipping:</span>
-                <span>$ {cart.shippingPrice}</span>
+                <span>₹{cart.shippingPrice}</span>
               </li>
               <li className="flex justify-between">
                 <span className="font-semibold">Tax:</span>
-                <span>$ {cart.taxPrice}</span>
+                <span>₹{cart.taxPrice}</span>
               </li>
               <li className="flex justify-between text-lg font-bold text-white">
                 <span>Total:</span>
-                <span>$ {cart.totalPrice}</span>
+                <span>₹{cart.totalPrice}</span>
               </li>
             </ul>
           </div>
